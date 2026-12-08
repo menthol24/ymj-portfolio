@@ -1,0 +1,179 @@
+/* ===== 디자인 토큰 ===== */
+:root {
+  --c-bg: #ffffff;
+  --c-text: #1a1a1a;
+  --c-sub: #6b6b6b;
+  --c-muted: #8a8a8a;
+  --c-faint: #aaaaaa;
+  --c-line: #efefef;
+  --c-line-strong: #e2e2e2;
+  --c-thumb: #f4f4f2;
+  --c-view: #f7f7f5;
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+
+  --container: 1200px;
+  --gutter: 48px;
+  --radius: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 22px;
+  }
+}
+
+/* ===== 기본 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-text);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 네모 버튼 (히어로·연락처 공통) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 1px solid var(--c-text);
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.btn--solid {
+  background: var(--c-text);
+  color: #fff;
+}
+.btn--solid:hover {
+  background: #fff;
+  color: var(--c-text);
+}
+.btn--line {
+  background: #fff;
+  color: var(--c-text);
+}
+.btn--line:hover {
+  background: var(--c-text);
+  color: #fff;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* 모바일: 버튼이 줄바꿈되면 폭을 꽉 채워 가지런하게 */
+@media (max-width: 560px) {
+  .btn-row {
+    width: 100%;
+  }
+  .btn-row .btn {
+    flex: 1 1 auto;
+    padding: 0 18px;
+  }
+}
+
+/* 밑줄 링크 */
+.u-link {
+  color: var(--c-text);
+  text-decoration: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 2px;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.u-link:hover {
+  opacity: 0.55;
+}
+
+/* ===== 스크롤 등장 애니메이션 (v-reveal) ===== */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease-out);
+  transition-delay: var(--rv-delay, 0s);
+}
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

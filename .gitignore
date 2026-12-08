@@ -1,0 +1,8 @@
+node_modules
+dist
+.superpowers
+*.log
+.DS_Store
+
+# 작업 확인용 캡처 (사이트에 쓰지 않음)
+screenshots
