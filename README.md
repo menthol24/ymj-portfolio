@@ -80,6 +80,16 @@ html/                    처음 와이어프레임 (참고용)
 
 ## 배포
 
-`npm run build` 후 생성되는 `dist` 폴더를 정적 호스팅에 올리면 됩니다. Vercel, Netlify, GitHub Pages 어디든 됩니다.
-상대 경로(`base: './'`)로 빌드되므로 하위 경로에 올려도 동작합니다.
-기존 도메인(ymj-design.com)을 그대로 쓰려면 호스팅 쪽에서 도메인을 연결하고, Wix에서 도메인 연결을 해제하면 됩니다.
+GitHub Pages로 자동 배포됩니다. **`main` 브랜치에 push하면** GitHub Actions가 빌드해서 몇 분 안에 반영합니다.
+
+- 사이트 주소: https://menthol24.github.io/ymj-portfolio/
+- 배포 설정: `.github/workflows/deploy.yml`
+- 진행 상황·실패 여부: 저장소의 **Actions** 탭
+- 다시 배포만 하고 싶을 때: Actions 탭 → "GitHub Pages 배포" → **Run workflow**
+
+처음 한 번은 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿔 둬야 합니다.
+
+상대 경로(`base: './'`)로 빌드되므로 `/ymj-portfolio/` 같은 하위 경로에서도 그대로 동작합니다.
+다른 정적 호스팅(Vercel, Netlify 등)을 쓰려면 `npm run build`로 생기는 `dist` 폴더를 올리면 됩니다.
+
+기존 도메인(ymj-design.com)을 그대로 쓰려면 Settings → Pages → **Custom domain**에 도메인을 넣고, 도메인 관리 쪽 DNS를 GitHub Pages로 연결한 뒤 Wix에서 도메인 연결을 해제하면 됩니다.
